@@ -17,6 +17,8 @@ just table 01 02
 
 ```
 
+To make it quicker to create new days I made a just recepie `newday DAY`, DAY must be something like 01 02 etc.., it auto registers in the mod.rs the day and creates the dayxx.rs file. To extract the example I made a python script at extract_example.py, it uses uv and needs ollama running with gemma4:e2b.
+
 ## performance
 
 | day | part | time |
@@ -25,5 +27,7 @@ just table 01 02
 | 01 | 2 | 54.046µs   |
 | 02 | 1 | 12.96µs    |
 | 02 | 2 | 20.401µs   |
+| 03 | 1 | 242.849µs  |
+| 03 | 2 | 169.57387ms |
 | 04 | 1 | 599.824µs  |
 | 04 | 2 | 951.23µs   |
