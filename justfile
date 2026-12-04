@@ -14,3 +14,25 @@ table +DAYS:
   echo "| $day | $part | $time |"
   done
 
+newday DAY:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    DAY="day{{DAY}}"
+    TEMPLATE="src/days/day00.rs"
+    TARGET="src/days/${DAY}.rs"
+    MOD="src/days/mod.rs"
+
+    if [ -f "$TARGET" ]; then
+        echo "Error: $TARGET already exists"
+        exit 1
+    fi
+
+    cp "$TEMPLATE" "$TARGET"
+
+    sed -i.bak -E \
+        "s/(register_day_and_module!\([^)]*)\);/\1, ${DAY});/" "$MOD"
+
+    rm -f "${MOD}.bak"
+
+    echo "Created $TARGET and registered ${DAY}"
