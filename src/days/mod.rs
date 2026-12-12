@@ -17,7 +17,7 @@ macro_rules! register_day_and_module {
     };
 }
 
-register_day_and_module!(day00, day01, day02, day03, day04, day05, day06, day07, day09, day08);
+register_day_and_module!(day00, day01, day02, day03, day04, day05, day06, day07, day09, day08, day10, day11, day12);
 
 #[macro_export]
 macro_rules! generate_tests {

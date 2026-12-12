@@ -1,7 +1,4 @@
-use std::{
-    collections::{HashMap, VecDeque},
-    fmt::format,
-};
+use std::collections::{HashMap, VecDeque};
 
 use log::debug;
 
