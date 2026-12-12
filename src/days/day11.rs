@@ -90,9 +90,69 @@ pub fn part1(input: &str) -> String {
 }
 
 pub fn part2(input: &str) -> String {
-    debug!("debug in part2");
-    // std::thread::sleep(std::time::Duration::from_secs(1));
-    input.len().to_string()
+    let operations: Vec<Line> = input.lines().map(Line::parse).collect();
+    let mut intervals = vec![(2026, 2026)];
+
+    for line in operations.iter().rev() {
+        let mut next = Vec::new();
+
+        for (lo, hi) in intervals {
+            let (mut a, mut b) = match line.op {
+                Operation::Sum(n) => (lo - n, hi - n),
+                Operation::Sub(n) => (lo + n, hi + n),
+                Operation::Sub2(n) => (n - hi, n - lo),
+            };
+
+            match line.con {
+                Some(Conditional::Lt(n)) => b = b.min(n - 1),
+                Some(Conditional::Gt(n)) => a = a.max(n + 1),
+                None => {}
+            }
+
+            if a <= b {
+                next.push((a, b));
+            }
+
+            if let Some(con) = &line.con {
+                let (a, b) = match con {
+                    Conditional::Lt(n) => (lo.max(*n), hi),
+                    Conditional::Gt(n) => (lo, hi.min(*n)),
+                };
+
+                if a <= b {
+                    next.push((a, b));
+                }
+            }
+        }
+
+        intervals = normalize(next);
+    }
+
+    debug!("{intervals:?}");
+
+    intervals
+        .iter()
+        .map(|(lo, hi)| hi - lo + 1)
+        .sum::<i128>()
+        .to_string()
+}
+
+fn normalize(mut intervals: Vec<(i128, i128)>) -> Vec<(i128, i128)> {
+    intervals.sort_unstable();
+
+    let mut result: Vec<(i128, i128)> = Vec::new();
+
+    for (lo, hi) in intervals {
+        if let Some(last) = result.last_mut()
+            && lo <= last.1 + 1
+        {
+            last.1 = last.1.max(hi);
+        } else {
+            result.push((lo, hi));
+        }
+    }
+
+    result
 }
 
 crate::generate_tests!(
@@ -111,5 +171,5 @@ acc = 4769 - acc if acc < 2385
 acc = acc + -359
 "#,
     "3545",
-    "17"
+    "40"
 );

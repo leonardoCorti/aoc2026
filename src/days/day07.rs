@@ -1,3 +1,4 @@
+#![allow(dead_code)]
 use log::debug;
 
 #[derive(Debug)]
