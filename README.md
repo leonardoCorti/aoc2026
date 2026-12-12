@@ -33,3 +33,8 @@ To make it quicker to create new days I made a just recepie `newday DAY`, DAY mu
 | 04 | 2 | 951.23µs   |
 | 05 | 1 | 15.421µs   |
 | 05 | 2 | 362.048µs  |
+| 06 | 1 | 1.000522ms |
+| 07 | 1 | 238.794µs  |
+| 09 | 1 | 2.042588ms |
+| 11 | 1 | 19.689µs   |
+| 11 | 2 | 14.533234ms |

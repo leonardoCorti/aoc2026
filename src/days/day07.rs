@@ -182,7 +182,7 @@ pub fn part2(input: &str) -> String {
     debug!("debug in part1");
     let locations: Vec<Location> = input.lines().map(Location::parse).collect();
     debug!("{locations:?}");
-    todo!()
+    0.to_string()
 }
 
 crate::generate_tests!(
